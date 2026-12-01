@@ -56,18 +56,3 @@ fi
 
 dflg() { env "${DOTS_PREFIX[@]}" lazygit "$@"; }
 dots() { env "${DOTS_PREFIX[@]}" git "$@"; }
-
-wtadd() {
-  local dir branch
-  if [[ $# -eq 2 ]]; then
-    local id="$1" subject="$2"
-    dir="${id}-${subject}"
-    branch="br/${id}"
-  else
-    local subject="$1"
-    dir="${subject}"
-    branch="${subject}"
-  fi
-
-  git worktree add "$dir" -b "$branch"
-}
