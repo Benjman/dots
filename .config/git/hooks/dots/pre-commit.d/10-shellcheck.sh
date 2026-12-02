@@ -1,7 +1,8 @@
 #!/bin/sh
-# Run shellcheck against staged shell scripts (.sh) and zsh files (.zsh, treated as sh
-# via --shell=bash since shellcheck has no zsh dialect; this still catches quoting,
-# word-splitting, and unset-variable classes of bugs).
+# Run shellcheck against staged shell scripts (.sh, dialect from the shebang)
+# and zsh files (.zsh, linted as bash since shellcheck has no zsh dialect; this
+# still catches quoting, word-splitting, and unset-variable classes of bugs).
+# CI and pre-push.d/10-lint.sh only run `zsh -n` on .zsh, so this is stricter.
 
 command -v shellcheck >/dev/null 2>&1 || exit 0
 
@@ -23,7 +24,12 @@ cd "$staged" || exit 1
 failed=0
 while IFS= read -r f; do
   [ -f "$f" ] || continue
-  shellcheck --shell=bash --exclude=SC1090,SC1091 "$f" || failed=1
+  case $f in
+  # Let the shebang pick the dialect, as CI does: forcing one hides SC2148
+  # (missing shebang) and lints sh scripts against bash rules.
+  *.sh) shellcheck --exclude=SC1090,SC1091 "$f" || failed=1 ;;
+  *.zsh) shellcheck --shell=bash --exclude=SC1090,SC1091 "$f" || failed=1 ;;
+  esac
 done <<EOF_FILES
 $files
 EOF_FILES
