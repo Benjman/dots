@@ -1,0 +1,1 @@
+../post-merge.d/10-build-install.sh
