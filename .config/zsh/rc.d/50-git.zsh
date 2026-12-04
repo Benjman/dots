@@ -54,5 +54,16 @@ if command -v lazygit >/dev/null; then
   alias lg="lazygit"
 fi
 
+# `gh dash` → explain how to install the extension instead of gh's generic
+# unknown-command error. The post-checkout hook installs it on bootstrap.
+gh() {
+  if [[ $1 == dash && ! -d $GH_DATA_DIR/extensions/gh-dash ]]; then
+    print -u2 "gh dash: extension not installed; run \`gh extension install dlvhdr/gh-dash\`."
+    return 1
+  fi
+  command gh "$@"
+}
+alias gd="gh dash"
+
 dflg() { env "${DOTS_PREFIX[@]}" lazygit "$@"; }
 dots() { env "${DOTS_PREFIX[@]}" git "$@"; }

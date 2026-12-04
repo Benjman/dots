@@ -1,6 +1,7 @@
 # Hide everything by default
 /*
 # Show untracked files in these places
+!/.gitattributes
 !/.github
 !/.gitignore
 !/.config/
@@ -10,6 +11,7 @@
 !/.config/claude/hooks/
 !/.config/claude/settings.json
 !/.config/claude/statusline-command.sh
+!/.config/gh-dash/
 !/.config/git/
 !/.config/hypr/
 !/.config/kitty/

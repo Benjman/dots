@@ -15,11 +15,9 @@ for d in "$XDG_CACHE_HOME/zsh" "$XDG_STATE_HOME/zsh/env" "$XDG_STATE_HOME/zsh/rc
   [ -d "$d" ] || mkdir -p "$d"
 done
 
-# Keep repo plumbing out of $HOME via a sparse checkout; linked worktrees keep
-# full checkouts since the setting lands in the bare dir's config.worktree.
-# git still reads .gitignore/.gitmodules from the index when they're absent.
-# The bare dir has core.bare=true, so $HOME needs an explicit GIT_WORK_TREE.
+# Keep repo plumbing out of $HOME via a sparse checkout:
 sparse_patterns='/*
+!/.gitattributes
 !/.github/
 !/.gitignore
 !/.gitmodules
