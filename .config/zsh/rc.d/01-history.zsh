@@ -60,13 +60,22 @@ unset -f _history_ignore
 
 # HISTORY_IGNORE alone only filters what is written to $HISTFILE. This hook
 # also keeps those lines out of the live session's history, and drops typos by
-# skipping any line whose first word isn't a known command (so a bare
-# assignment like `FOO=bar` is dropped too).
+# skipping any line whose command word isn't a known command. Leading env
+# assignments (`FOO=1 cmd …`) are skipped to find the command word, so those
+# lines are kept, but a bare assignment like `FOO=bar` is still dropped.
+# Assignment values containing whitespace (`FOO="a b" cmd`) aren't handled.
 zshaddhistory() {
   # GLOB_SUBST makes the unquoted $HISTORY_IGNORE below a pattern, as ${~…}
   # would, but in syntax shellcheck can parse.
   emulate -L zsh -o extendedglob -o globsubst
   local line=${1%%$'\n'}
   # shellcheck disable=SC2053 # matching against the pattern is the point
-  [[ $line != $HISTORY_IGNORE ]] && whence -- "${line%%[[:space:]]*}" >/dev/null
+  [[ $line != $HISTORY_IGNORE ]] || return 1
+  local rest=$line
+  while [[ $rest == [[:alpha:]_][[:alnum:]_]#=[^[:space:]]#[[:space:]]##* ]]; do
+    rest=${rest#*[[:space:]]}
+    rest=${rest##[[:space:]]#}
+  done
+  local cmd=${rest%%[[:space:]]*}
+  [[ $cmd != *=* ]] && whence -- "$cmd" >/dev/null
 }
