@@ -16,14 +16,16 @@ magick $(cat "$XDG_CACHE_HOME/wal/wal") \
   "$lockscreen_file" ||
   exit 1
 
-# Update tofi colors
+# Render tofi's config from its tracked template with the palette's colors
+# (only the first 6 hex digits are replaced, so the template's alpha stays)
+tofi_template="$XDG_CONFIG_HOME/tofi/config.in"
 tofi_config="$XDG_CONFIG_HOME/tofi/config"
 tofi_config_tmp="$XDG_RUNTIME_DIR/config"
 sed -E "
   s|background-color = #[0-9a-fA-F]{6}|background-color = $background|
   s|text-color = #[0-9a-fA-F]{6}|text-color = $foreground|
   s|selection-color = #[0-9a-fA-F]{6}|selection-color = $cursor|
-  " "$tofi_config" >"$tofi_config_tmp" || exit 1
+  " "$tofi_template" >"$tofi_config_tmp" || exit 1
 mv "$tofi_config_tmp" "$tofi_config"
 
 # Update Hyprland colors
