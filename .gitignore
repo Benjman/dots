@@ -7,16 +7,18 @@
 !/.config/
 /.config/*
 !/.config/claude/
-/.config/claude/*
-!/.config/claude/hooks/
-!/.config/claude/settings.json
-!/.config/claude/statusline-command.sh
 !/.config/gh-dash/
 !/.config/git/
-!/.config/hypr/
 !/.config/kitty/
 !/.config/nvim/
 !/.config/tmux/
 !/.config/zsh/
 .DS_Store
 .luarc.json
+
+# Linux / Hyprland
+!/.config/hypr/
+!/.config/swaync/
+!/.config/tofi/
+!/.config/waybar/
+!/.config/wlogout/
