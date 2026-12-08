@@ -52,6 +52,9 @@ jobs:
             [ -d "$SCRATCH_HOME/$d" ] || { echo "::error::expected XDG dir missing after bootstrap: $d"; exit 1; }
           done
           [ -f "$SCRATCH_HOME/.local/state/zsh/plugins/powerlevel10k/README.md" ] || { echo "::error::submodule was not initialized by the bootstrap hook"; exit 1; }
+          if [ "$RUNNER_OS" = Linux ]; then
+            [ -f "$SCRATCH_HOME/.local/share/icons/Bibata-Modern-Ice/manifest.hl" ] || { echo "::error::cursor theme was not installed by the post-checkout hook"; exit 1; }
+          fi
 
       - name: pre-commit — blocks a staged secret
         run: |
