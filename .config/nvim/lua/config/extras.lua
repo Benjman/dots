@@ -2,6 +2,7 @@ return {
   { import = "lazyvim.plugins.extras.ai.copilot", cond = false },
   { import = "lazyvim.plugins.extras.ai.copilot-chat", cond = false },
   { import = "lazyvim.plugins.extras.coding.mini-surround" },
+  { import = "lazyvim.plugins.extras.editor.dial" },
   { import = "lazyvim.plugins.extras.lang.clangd" },
   { import = "lazyvim.plugins.extras.lang.cmake" },
   { import = "lazyvim.plugins.extras.lang.git" },
