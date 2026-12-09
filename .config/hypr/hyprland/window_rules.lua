@@ -162,3 +162,12 @@ hl.window_rule({
 	match = { title = "^Uinta Engine" },
 	immediate = true,
 })
+
+-- Quickshell bar, popups and notifications: frosted glass
+hl.layer_rule({
+	name = "quickshell-blur",
+	match = { namespace = "^quickshell:" },
+	blur = true,
+	blur_popups = true,
+	ignore_alpha = 0.3,
+})
