@@ -24,5 +24,8 @@ _hypr_generate_colors || { unset -f _hypr_generate_colors; return 1; }
 unset -f _hypr_generate_colors
 
 if [[ "$(tty)" == "/dev/tty1" ]]; then
+  # Unlock gnome keyring
+  grep -qs pam_gnome_keyring /etc/pam.d/login ||
+    print -u2 ":: keyring won't auto-unlock; run $XDG_CONFIG_HOME/hypr/scripts/setup-pam-keyring.sh"
   pgrep -x Hyprland >/dev/null || start-hyprland &
 fi
