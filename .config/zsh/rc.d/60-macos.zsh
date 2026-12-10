@@ -40,7 +40,6 @@ open() {
   command open "$@"
 }
 
-symlink_config_dir lazygit
 symlink_config_dir qutebrowser
 unset -f symlink_config_dir
 

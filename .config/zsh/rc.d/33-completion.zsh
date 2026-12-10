@@ -1,5 +1,8 @@
 autoload -Uz compinit
 
+# Completions installed under ~/.local (CMAKE_INSTALL_PREFIX) land here.
+[[ -d $XDG_DATA_HOME/zsh/site-functions ]] && fpath=("$XDG_DATA_HOME/zsh/site-functions" "${fpath[@]}")
+
 # Full compinit (with compaudit) only if the dump is missing or older than 24h;
 # otherwise -C skips the audit, which is the bulk of startup cost.
 _zsh_compinit() {
