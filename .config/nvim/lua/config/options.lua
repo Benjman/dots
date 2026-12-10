@@ -12,3 +12,5 @@ if vim.env.HOMEBREW_PREFIX ~= nil then
     vim.opt.rtp:append(fzf_dir)
   end
 end
+
+require("custom.dots_git")

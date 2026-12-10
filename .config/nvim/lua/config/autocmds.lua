@@ -9,4 +9,3 @@
 
 require("custom.autocmds.close_with_q")
 require("custom.autocmds.qflist")
-require("custom.autocmds.zsh")
