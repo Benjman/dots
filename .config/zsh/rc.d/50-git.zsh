@@ -39,19 +39,22 @@ git() {
   fi
 }
 
-DOTS_PREFIX=(GIT_DIR="$REPOS/dots/.git" GIT_WORK_TREE="$HOME")
+DOTS_GIT_DIR="$REPOS/dots/.git"
+alias dots='git --git-dir="$DOTS_GIT_DIR" --work-tree="$HOME"'
 
 if command -v lazygit >/dev/null; then
   lazygit() {
-    if git rev-parse --git-dir &>/dev/null 2>&1; then
+    if command git rev-parse --git-dir &>/dev/null; then
       command lazygit "$@"
-    elif [[ -n "$(env "${DOTS_PREFIX[@]}" git ls-files "$PWD" 2>/dev/null)" ]]; then
-      env "${DOTS_PREFIX[@]}" lazygit "$@"
+    elif [[ -n $(command git --git-dir="$DOTS_GIT_DIR" --work-tree="$HOME" \
+      ls-files -- "$PWD" 2>/dev/null | head -1) ]]; then
+      command lazygit -g "$DOTS_GIT_DIR" -w "$HOME" "$@"
     else
       command lazygit "$@"
     fi
   }
   alias lg="lazygit"
+  alias dflg='command lazygit -g "$DOTS_GIT_DIR" -w "$HOME"'
 fi
 
 # `gh dash` → explain how to install the extension instead of gh's generic
@@ -64,6 +67,3 @@ gh() {
   command gh "$@"
 }
 alias gd="gh dash"
-
-dflg() { env "${DOTS_PREFIX[@]}" lazygit "$@"; }
-dots() { env "${DOTS_PREFIX[@]}" git "$@"; }
