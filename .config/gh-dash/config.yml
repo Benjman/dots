@@ -103,6 +103,12 @@ keybindings:
     - key: L
       name: lazygit
       command: $XDG_CONFIG_HOME/gh-dash/pr-worktree.sh {{.RepoPath}} {{.RepoName}} {{.PrNumber}} lazygit
+    # Built-ins only copy the number (y) and URL (Y).
+    - key: b
+      name: copy branch name
+      command: >-
+        if command -v pbcopy >/dev/null; then c=pbcopy; else c=wl-copy; fi;
+        printf %s '{{.HeadRefName}}' | $c
   issues:
     # Octo takes the repo as an argument, so issues don't need a worktree.
     - key: O
