@@ -9,7 +9,7 @@ BarButton {
     id: root
 
     padding: 10
-    onClicked: Quickshell.execDetached(["kitty", "--class", "btop", "btop"])
+    onClicked: Run.tui("btop", ["btop"])
 
     function tint(value, warn, crit, normal) {
         return value >= crit ? Theme.critical : value >= warn ? Theme.warn : normal;

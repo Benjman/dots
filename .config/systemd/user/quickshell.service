@@ -1,0 +1,16 @@
+# Bar, notifications, wallpaper, launcher, power menu and lock screen
+# (~/.config/quickshell). Started with the uwsm graphical session.
+[Unit]
+Description=Quickshell desktop shell
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/qs
+Restart=on-failure
+Slice=session.slice
+
+[Install]
+WantedBy=graphical-session.target

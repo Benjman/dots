@@ -1,0 +1,11 @@
+# Palette generation for the desktop. Run through hypr/scripts/wallpaper.sh,
+# which also tells Hyprland to reload. Quickshell watches its file and
+# restyles (and swaps the wallpaper) on its own.
+#
+# Template paths are relative to ./templates/ (wallust 3.x). A missing template
+# is only a warning, so wallpaper.sh checks the targets exist afterwards. The
+# Quickshell target must match the path read in quickshell/common/Theme.qml.
+
+[templates]
+hyprland   = { template = 'hypr-style.lua',  target = '~/.config/hypr/style.lua' }
+quickshell = { template = 'colors.json',     target = '~/.local/state/wallust/colors.json' }

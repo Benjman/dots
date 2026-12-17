@@ -1,0 +1,1 @@
+../post-checkout.d/60-color-scheme.sh

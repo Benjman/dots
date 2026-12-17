@@ -6,6 +6,7 @@
 !/.gitignore
 !/.config/
 /.config/*
+!/.config/alacritty/
 !/.config/claude/
 !/.config/gh-dash/
 !/.config/git/
@@ -19,7 +20,8 @@
 
 # Linux / Hyprland
 !/.config/hypr/
-!/.config/swaync/
-!/.config/tofi/
-!/.config/waybar/
-!/.config/wlogout/
+!/.config/uwsm/
+!/.config/wallust/
+!/.config/systemd/
+/.config/systemd/*
+!/.config/systemd/user/

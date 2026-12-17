@@ -164,7 +164,7 @@ BarPopup {
         Layout.alignment: Qt.AlignRight
         onClicked: {
             root.closeRequested();
-            Quickshell.execDetached(["kitty", "--class", "bluetui", "bluetui"]);
+            Run.tui("bluetui", ["bluetui"]);
         }
     }
 }

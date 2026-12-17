@@ -1,0 +1,10 @@
+# Sourced by uwsm (sh syntax) and exported to the systemd user session, so
+# Hyprland, its services and every app launched with `uwsm app` see it.
+
+export XCURSOR_THEME=Bibata-Modern-Ice
+export XCURSOR_SIZE=24
+
+# Qt apps (Quickshell, Hyprland's dialogs) take their icon theme and fonts from
+# the GTK settings in ~/.config/gtk-3.0/settings.ini (Papirus-Dark). Without a
+# platform theme Qt only searches hicolor, so most icons show as missing.
+export QT_QPA_PLATFORMTHEME=gtk3

@@ -1,0 +1,11 @@
+# Like ./env, but only for Hyprland sessions.
+
+export HYPRCURSOR_THEME=Bibata-Modern-Ice
+export HYPRCURSOR_SIZE=24
+
+# Nvidia
+# export LIBVA_DRIVER_NAME=nvidia
+# export GBM_BACKEND=nvidia-drm
+# export __GLX_VENDOR_LIBRARY_NAME=nvidia # remove if firefox crashes
+# export NVD_BACKEND=direct
+# export ELECTRON_OZONE_PLATFORM_HINT=auto

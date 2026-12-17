@@ -4,7 +4,8 @@ import Quickshell
 import Quickshell.Hyprland
 import qs.common
 
-// Workspaces on this bar's monitor as dots. The active one stretches into a glowing pill.
+// Workspaces on this bar's monitor as numbered chips. The active one is a glowing
+// accent pill; workspaces with windows are brighter than empty ones.
 RowLayout {
     id: root
 
@@ -29,40 +30,48 @@ RowLayout {
             readonly property bool occupied: (modelData?.toplevels.values.length ?? 0) > 0
             readonly property bool urgent: modelData?.urgent ?? false
 
-            implicitWidth: dot.width + 10
+            implicitWidth: chip.width + 4
             implicitHeight: Theme.barHeight - 8
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: modelData.activate()
 
             Rectangle {
-                id: dot
+                id: chip
 
                 anchors.centerIn: parent
-                width: ws.isActive ? 26 : ws.containsMouse ? 12 : 8
-                height: ws.isActive ? 8 : width
+                width: Math.max(height, label.implicitWidth + 12) + (ws.isActive ? 10 : 0)
+                height: 22
                 radius: height / 2
                 color: ws.urgent ? Theme.critical
                      : ws.isActive ? Theme.accent
-                     : ws.occupied || ws.containsMouse ? Theme.alpha(Theme.fg, 0.55)
-                     : Theme.fgDim
+                     : ws.containsMouse ? Theme.surfaceHover
+                     : "transparent"
 
                 Behavior on width {
                     NumberAnimation { duration: Theme.animNormal; easing.type: Theme.easingBouncy }
                 }
-                Behavior on height {
-                    NumberAnimation { duration: Theme.animNormal; easing.type: Theme.easing }
-                }
                 Behavior on color {
                     ColorAnimation { duration: Theme.animNormal }
                 }
+
+                StyledText {
+                    id: label
+
+                    anchors.centerIn: parent
+                    text: ws.modelData?.name ?? ""
+                    font.weight: ws.isActive ? Font.Bold : Font.Medium
+                    color: ws.urgent || ws.isActive ? Theme.accentText
+                         : ws.occupied ? Theme.fg
+                         : Theme.fgDim
+                }
             }
 
-            // Soft glow behind the active pill.
+            // Soft glow behind the active chip.
             Rectangle {
-                anchors.centerIn: dot
-                width: dot.width + 8
-                height: dot.height + 8
+                anchors.centerIn: chip
+                width: chip.width + 8
+                height: chip.height + 8
                 radius: height / 2
                 color: Theme.accent
                 opacity: ws.isActive ? 0.16 : 0

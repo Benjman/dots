@@ -69,11 +69,8 @@ hl.config({
 		force_default_wallpaper = 0,
 		vrr = 0,
 		enable_anr_dialog = false,
+		-- Lets a restarted Quickshell take over the lock if it crashes while locked
+		-- (from a TTY: qs ipc call lock lock).
+		allow_session_lock_restore = true,
 	},
-})
-
--- https://wiki.hyprland.org/Configuring/Advanced-and-Cool/Devices/
-hl.device({
-	name = "epic-mouse-v1",
-	sensitivity = -0.5,
 })

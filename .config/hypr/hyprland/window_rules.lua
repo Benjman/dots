@@ -17,65 +17,11 @@ hl.window_rule({
 	opacity = "0.8 0.8 1.0",
 })
 
--- Kvantum Manager
-hl.window_rule({
-	name = "kvantum-manager",
-	match = { class = "^kvantummanager$" },
-	float = true,
-	opacity = "0.8 0.8 1.0",
-})
-
--- Blueman Manager
-hl.window_rule({
-	name = "blueman-manager",
-	match = { class = "^blueman-manager$" },
-	float = true,
-	opacity = "0.8 0.7 1.0",
-})
-
--- Network Manager Applet
-hl.window_rule({
-	name = "nm-applet",
-	match = { class = "^nm-applet$" },
-	float = true,
-	opacity = "0.8 0.7 1.0",
-})
-
--- Network Manager Connection Editor
-hl.window_rule({
-	name = "nm-connection-editor",
-	match = { class = "^nm-connection-editor$" },
-	float = true,
-	opacity = "0.8 0.7 1.0",
-})
-
--- Spotify (by class)
+-- Spotify
 hl.window_rule({
 	name = "spotify-opacity-class",
 	match = { class = "^Spotify$" },
 	opacity = "0.7 0.7 1.0",
-})
-
--- Spotify (by initial title, for cases where class isn't set at open)
-hl.window_rule({
-	name = "spotify-opacity-title",
-	match = { initial_title = "^Spotify Free$" },
-	opacity = "0.7 0.7 1.0",
-})
-
--- KDE Polkit Authentication Agent
-hl.window_rule({
-	name = "kde-polkit-agent",
-	match = { class = "^org\\.kde\\.polkit-kde-authentication-agent-1$" },
-	float = true,
-	opacity = "0.8 0.7 1.0",
-})
-
--- GNOME Polkit Authentication Agent
-hl.window_rule({
-	name = "gnome-polkit-agent",
-	match = { class = "^polkit-gnome-authentication-agent-1$" },
-	opacity = "0.8 0.7 1.0",
 })
 
 -- GTK Portal
@@ -145,13 +91,6 @@ hl.window_rule({
 hl.window_rule({
 	name = "kde-ark-float",
 	match = { class = "^org\\.kde\\.ark$" },
-	float = true,
-})
-
--- Pavucontrol
-hl.window_rule({
-	name = "pavucontrol-float",
-	match = { class = "^pavucontrol$" },
 	float = true,
 })
 

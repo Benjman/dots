@@ -1,14 +1,16 @@
 -- See https://wiki.hyprland.org/Configuring/Binds/
+-- Apps go through `uwsm app` so each gets its own systemd scope instead of
+-- living (and dying) in Hyprland's.
 
 -- Applications
-hl.bind("SUPER + T", hl.dsp.exec_cmd("kitty"))
-hl.bind("SUPER + B", hl.dsp.exec_cmd("$BROWSER"))
+hl.bind("SUPER + T", hl.dsp.exec_cmd("uwsm app -- kitty"))
+hl.bind("SUPER + B", hl.dsp.exec_cmd("uwsm app -- $BROWSER"))
 hl.bind("SUPER + Q", hl.dsp.window.close())
-hl.bind("SUPER + M", hl.dsp.exit())
-hl.bind("SUPER + E", hl.dsp.exec_cmd("kitty --class Yazi yazi"))
+hl.bind("SUPER + M", hl.dsp.exec_cmd("uwsm stop"))
+hl.bind("SUPER + E", hl.dsp.exec_cmd("uwsm app -- kitty --class Yazi yazi"))
 hl.bind("SUPER + CTRL + F", hl.dsp.window.fullscreen())
 hl.bind("SUPER + W", hl.dsp.window.float())
-hl.bind("SUPER + A", hl.dsp.exec_cmd("tofi-drun"))
+hl.bind("SUPER + A", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 hl.bind("SUPER + J", hl.dsp.layout("swapsplit"))
 hl.bind("SUPER + K", hl.dsp.layout("togglesplit"))
 
@@ -64,9 +66,9 @@ hl.bind("SUPER + SHIFT + left", hl.dsp.window.resize({ x = -30, y = 0, relative 
 hl.bind("SUPER + SHIFT + up", hl.dsp.window.resize({ x = 0, y = -30, relative = true }), { repeating = true })
 hl.bind("SUPER + SHIFT + down", hl.dsp.window.resize({ x = 0, y = 30, relative = true }), { repeating = true })
 
--- Screen locking
-hl.bind("SUPER + CTRL + Q", hl.dsp.exec_cmd("hyprlock"))
-hl.bind("SUPER + Escape", hl.dsp.exec_cmd("sh -c 'pgrep wlogout || wlogout'"))
+-- Lock screen and power menu (Quickshell, see quickshell/lock and quickshell/session)
+hl.bind("SUPER + CTRL + Q", hl.dsp.exec_cmd("qs ipc call lock lock"))
+hl.bind("SUPER + Escape", hl.dsp.exec_cmd("qs ipc call powermenu toggle"))
 
 -- Volume and Media Control
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"))

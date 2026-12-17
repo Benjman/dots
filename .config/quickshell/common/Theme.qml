@@ -4,35 +4,43 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// Every color, size and timing lives here. Colors are derived live from the pywal
-// palette (~/.cache/wal/colors.json), so the shell follows your wallpaper.
+// Every color, size and timing lives here. Colors are derived live from the wallust
+// palette (~/.local/state/wallust/colors.json, rendered from wallust/colors.json),
+// so the shell follows your wallpaper.
 Singleton {
     id: root
 
-    // ── pywal ────────────────────────────────────────────────────────────────
-    property var wal: ({})
+    // ── wallust ──────────────────────────────────────────────────────────────
+    property var scheme: ({})
 
-    readonly property color walBg: Qt.lighter(wal.special?.background ?? "#0b1010", 1)
-    readonly property color walFg: Qt.lighter(wal.special?.foreground ?? "#adbec3", 1)
-    readonly property var walColors: wal.colors
-        ? Object.keys(wal.colors).map(k => Qt.lighter(wal.colors[k], 1))
+    // Current wallpaper; shown by background/Wallpaper.qml and the lock screen.
+    readonly property string wallpaper: scheme.wallpaper ?? ""
+
+    readonly property color schemeBg: Qt.lighter(scheme.special?.background ?? "#0b1010", 1)
+    readonly property color schemeFg: Qt.lighter(scheme.special?.foreground ?? "#adbec3", 1)
+    readonly property var schemeColors: scheme.colors
+        ? Object.keys(scheme.colors).map(k => Qt.lighter(scheme.colors[k], 1))
         : [Qt.lighter("#3a636e", 1)]
 
     FileView {
-        path: `${Quickshell.env("XDG_CACHE_HOME") || Quickshell.env("HOME") + "/.cache"}/wal/colors.json`
+        path: `${Quickshell.env("HOME")}/.local/state/wallust/colors.json`
         watchChanges: true
         printErrors: false
         onFileChanged: reload()
         onLoaded: {
             try {
-                root.wal = JSON.parse(text());
+                root.scheme = JSON.parse(text());
             } catch (e) {
-                console.warn("Theme: could not parse pywal colors:", e);
+                console.warn("Theme: could not parse wallust colors:", e);
             }
         }
     }
 
     function mix(a, b, t) {
+        // Callers pass "#rrggbb" strings too, which have no .r/.g/.b and would
+        // produce a transparent color, so normalise both sides first.
+        a = Qt.lighter(a, 1);
+        b = Qt.lighter(b, 1);
         return Qt.rgba(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, a.a + (b.a - a.a) * t);
     }
 
@@ -42,8 +50,8 @@ Singleton {
 
     // The most colorful palette entry, which carries the wallpaper's hue.
     readonly property color seed: {
-        let best = walColors[0], bestScore = -1;
-        for (const c of walColors) {
+        let best = schemeColors[0], bestScore = -1;
+        for (const c of schemeColors) {
             const score = c.hslSaturation * (1 - Math.abs(c.hslLightness - 0.5));
             if (c.hslHue >= 0 && score > bestScore) {
                 best = c;
@@ -56,10 +64,10 @@ Singleton {
     readonly property real sat: Math.min(0.7, Math.max(0.42, seed.hslSaturation * 1.5))
 
     // ── Palette ──────────────────────────────────────────────────────────────
-    readonly property color base: mix(walBg, seed, 0.08)
+    readonly property color base: mix(schemeBg, seed, 0.08)
     readonly property color bg: alpha(base, 0.62)            // islands (blurred by Hyprland)
     readonly property color popupBg: alpha(base, 0.80)       // popups and notification cards
-    readonly property color fg: mix(walFg, "#ffffff", 0.55)
+    readonly property color fg: mix(schemeFg, "#ffffff", 0.55)
     readonly property color fgMuted: alpha(fg, 0.62)
     readonly property color fgDim: alpha(fg, 0.34)
     readonly property color surface: alpha(fg, 0.07)
@@ -69,7 +77,7 @@ Singleton {
 
     readonly property color accent: Qt.hsla(hue, sat, 0.78, 1)                 // lightning
     readonly property color accentSoft: alpha(accent, 0.16)
-    readonly property color accentText: mix(walBg, "#000000", 0.2)
+    readonly property color accentText: mix(schemeBg, "#000000", 0.2)
     readonly property color accent2: Qt.hsla((hue + 0.11) % 1, sat * 0.9, 0.80, 1)  // a cooler sibling
     readonly property color warm: Qt.hsla(0.07, 0.62, 0.78, 1)                 // peach
 
